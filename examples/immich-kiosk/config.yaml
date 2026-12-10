@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/damongolding/immich-kiosk/main/config.schema.json
 # Example Immich Kiosk configuration tuned for 1 GB RAM / 1280x800 Android frames
 # Docs: https://docs.immichkiosk.app/configuration/
 
@@ -9,12 +10,9 @@ duration: 30
 album_order: "random"
 
 # Memory & GPU optimizations for 1 GB RAM Rockchip / Allwinner WebViews:
-# - Never send multi-megabyte camera originals to a 1280x800 frame!
-# - Enable server-side caching, pre-fetching, and image optimization.
+# Never send multi-megabyte camera originals to a 1280x800 frame!
 use_original_image: false
 optimize_images: true
-cache: true
-pre_fetch: true
 show_videos: false
 show_archived: false
 
@@ -27,7 +25,7 @@ transition: "none"   # Or "cross-fade" on RK3326/RK3566 if desired
 
 # On-screen metadata
 show_time: true
-time_format: "12"
+time_format: 12
 show_date: false
 show_image_date: true
 show_image_location: true
@@ -36,5 +34,20 @@ show_person_age: true
 show_progress_bar: false
 
 # Optional overnight software sleep window (24h clock)
+# sleep_dim_screen works natively with Fully Kiosk Browser & ImmichFrame
 # sleep_start: 22
 # sleep_end: 7
+# sleep_dim_screen: true
+
+# Optional built-in per-frame short URLs (e.g., http://100.64.0.10:3000/parents-frame-1)
+# Combined with kiosk.watch_config: true, you can change albums/filters server-side anytime!
+# redirects:
+#   items:
+#     - name: "parents-frame-1"
+#       url: "/?album=ALBUM_ID&layout=splitview"
+
+# Server-only options (cannot be overridden via URL query parameters)
+kiosk:
+  cache: true
+  prefetch: true
+  watch_config: true

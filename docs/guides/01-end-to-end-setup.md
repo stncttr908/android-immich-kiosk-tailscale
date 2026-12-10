@@ -169,12 +169,14 @@ Stripped Android 11 frame ROMs **do not include Chrome or Google Play Services C
 
 ## Step 5: Configure Immich Kiosk URL & Fully Kiosk Browser (Free Tier)
 
-### Recommended Pattern: Per-Frame Redirect Shortlink
+### Recommended Pattern: Per-Frame Short URL (`redirects:` or External 302)
 Hardcoding a 600-character Immich Kiosk URL (`?album=...&person=...&layout=splitview...`) directly inside Fully Kiosk means you need remote ADB or Web Admin every time you add an album.
 
-Instead, host a lightweight HTTP `302` redirect on your server (via Caddy, Nginx, or [Shlink](https://shlink.io/)) over Tailscale—for example:
-- Frame Start URL: `http://100.64.0.10:8080/parents-frame-1`
-- Redirects (`302`) to: `http://100.64.0.10:3000/?album=<uuid>&layout=splitview&transition=none&background_blur=true&duration=30`
+Instead, use **Immich Kiosk's built-in `redirects:`** feature in `config.yaml` (paired with `kiosk.watch_config: true`) so zero extra containers are needed—for example:
+- Frame Start URL: `http://100.64.0.10:3000/parents-frame-1`
+- Maps server-side to: `/?album=<uuid>&layout=splitview&transition=none&background_blur=true&duration=30`
+
+*(Alternatively, if you route across multiple kiosk instances, you can host an external HTTP `302` redirect via Caddy, Nginx, or [Shlink](https://shlink.io/) over Tailscale.)*
 
 > [!WARNING]
 > **Avoid the 404 Auto-Reload Loop!**  
@@ -215,7 +217,7 @@ Pick one of three approaches:
 1. **Smart Plug Power Schedule (Recommended for `1 GB` RAM Frames — True 0W Off + Daily Heap Reset)**:
    Plug the frame's DC adapter into a Zigbee/Matter/Wi-Fi smart plug scheduled to cut power at bedtime and restore power in the morning. Because digital frames are corded-only (no battery), restoring AC power triggers a clean cold boot straight into Tailscale + Immich Kiosk in ~35 seconds—resetting WebView memory daily!
 2. **Immich Kiosk Native Sleep Mode + Scheduled Nightly Reboot**:
-   Pass `?sleep_start=22&sleep_end=7` in your URL (or set `sleep_start` / `sleep_end` in `config.yaml`) to render a pure black screen overnight, paired with a staggered **nightly `04:00 AM` `adb reboot`** (via cron or Home Assistant over Tailscale ADB) to keep WebView heap fresh.
+   Pass `?sleep_start=22&sleep_end=7` in your URL (or set `sleep_start`, `sleep_end`, and `sleep_dim_screen: true` in `config.yaml`—Immich Kiosk natively supports dimming Fully Kiosk Browser and ImmichFrame screens during sleep hours), paired with a staggered **nightly `04:00 AM` `adb reboot`** (via cron or Home Assistant over Tailscale ADB) to keep WebView heap fresh.
 3. **ADB Screen Sleep / Brightness Automation (via Tailscale Remote ADB or Home Assistant)**:
    Lower brightness (`adb shell settings put system screen_brightness 20`) or toggle display sleep (`input keyevent 223` / `224`) on a cron/Home Assistant schedule. *(Test `KEYCODE_SLEEP` on your specific frame first: some RK3326 vendor kernels drop Wi-Fi during deep suspend despite `wifi_sleep_policy=2`, in which case brightness `0` + Immich Kiosk black screen or a smart plug is more reliable!)*
 

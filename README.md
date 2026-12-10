@@ -54,7 +54,7 @@ flowchart LR
 
     subgraph Homelab["Home Network / Server"]
         Router["Tailscale Host or<br/>Dedicated Subnet Router"]
-        Shortlink["Optional URL Redirect<br/>(Caddy / Nginx / Shlink)"]
+        Shortlink["Per-Frame Short URL<br/>(Built-in Kiosk Redirects or 302)"]
         Kiosk["Immich Kiosk<br/>(:3000)"]
         Immich["Immich Server<br/>(:2283)"]
         ADB["Optional: Central ADB<br/>(:5037)"]
