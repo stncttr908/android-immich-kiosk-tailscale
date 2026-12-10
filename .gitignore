@@ -1,0 +1,20 @@
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Downloaded APKs and WireGuard configs
+apks/*.apk
+*.apk
+*.conf
+*.zip
+
+# Local ADB dumps, screenshots, and logs
+*.png
+*.xml
+*.log
+frame-info-*.txt
+
+# macOS / OS metadata
+.DS_Store
+Thumbs.db

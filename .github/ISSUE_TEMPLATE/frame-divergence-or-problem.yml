@@ -1,0 +1,53 @@
+name: "⚠️ Hardware Divergence / Incompatible Frame / Setup Issue"
+description: "Report where another frame model diverged from this guide (USB/ADB blocked, spoofed Android 6.0, WebView crash, Wi-Fi loss, power/boot issues)."
+title: "[Divergence]: <Brand / Model> — <Short Summary of Difference or Issue>"
+labels: ["hardware-divergence"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Even if a frame **didn't** work (or needed a totally different workaround), documenting it helps the community! Please check `docs/guides/02-hardware-divergences.md` in this repository and include `./scripts/collect_frame_info.sh` output if ADB is reachable.
+
+  - type: input
+    id: retail_model
+    attributes:
+      label: "Retail Brand, Product Name & SKU / Purchase Date"
+      placeholder: "e.g., Generic 10.1\" Frameo Wi-Fi Frame (Amazon ASIN B0XXXXXXX, Oct 2026)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: stage
+    attributes:
+      label: "Where Did Experience Diverge?"
+      options:
+        - "Unlocking Developer Options / ADB in UI"
+        - "USB Cable / Port Enumeration (PC doesn't detect frame)"
+        - "Spoofed / Legacy Android Version (SDK < 26, Tailscale won't install)"
+        - "Wi-Fi Disconnecting / WPA3 / Lost After Disabling Frameo"
+        - "Tailscale / Always-On VPN / VpnDialogs Not Survive Reboot"
+        - "WebView Rendering / Blank Screen / Crash / TLS Error"
+        - "Boot Hang / Launcher Loop / OEM Device Admin Prompt"
+        - "Power Brick / Thermal / Screen Sleep / Ambient LEDs"
+        - "Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: "What Happened vs. Expected Behavior (and Any Workaround Found)"
+      description: "Include power brick specs, USB port labels, cable types tried (USB-A-to-C vs C-to-C), and exact error messages."
+      placeholder: |
+        Describe what differed on your model, what commands/cables you tried, and whether you found a workaround!
+    validations:
+      required: true
+
+  - type: textarea
+    id: probe_output
+    attributes:
+      label: "Output of `./scripts/collect_frame_info.sh` (if ADB works)"
+      description: "Verify no serial numbers, MACs, Wi-Fi passwords, API keys, or Tailscale keys are present."
+      render: text
+    validations:
+      required: false

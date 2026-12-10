@@ -1,0 +1,92 @@
+name: "✅ Working Frame Report"
+description: "Report a digital photo frame model/batch confirmed working with Immich Kiosk + Tailscale (or WireGuard / ImmichFrame)."
+title: "[Frame Report]: <Brand / Retail Name> (<SoC>, Android <SDK>)"
+labels: ["hardware-report", "working-frame"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing a working frame! Run `./scripts/collect_frame_info.sh` over ADB first to grab exact SoC, real Android SDK, ABI, RAM, and WebView details (with serials, MACs, and IPs automatically redacted).
+
+  - type: input
+    id: retail_model
+    attributes:
+      label: "Retail Brand, Product Name, SKU / ASIN / FCC ID & Purchase Date"
+      description: "What was printed on the box and rear regulatory sticker (including FCC ID if listed)? Include purchase month/year—OEMs swap boards between batches!"
+      placeholder: "e.g., Walmart onn. 10.1\" Wi-Fi Digital Photo Frame w/ Ambient Lighting (SKU 100147212, FCC ID: 2A..., Nov 2026)"
+    validations:
+      required: true
+
+  - type: input
+    id: oem_model
+    attributes:
+      label: "Internal OEM Manufacturer & Model (`ro.product.manufacturer` / `ro.product.model`)"
+      placeholder: "e.g., KJM / 107K (rk30sdk)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: soc_family
+    attributes:
+      label: "SoC Family (`ro.board.platform`)"
+      options:
+        - "Rockchip RK3326 / RK3326S / PX30"
+        - "Rockchip RK3566 / RK3568"
+        - "Rockchip RK3126 / RK3128"
+        - "Allwinner A100 / A133"
+        - "Allwinner A33 / A50 / A64"
+        - "MediaTek (MT81xx / other)"
+        - "Qualcomm Snapdragon"
+        - "Other / Unknown (see probe output below)"
+    validations:
+      required: true
+
+  - type: input
+    id: android_sdk
+    attributes:
+      label: "Real Android Version, API Level (`ro.build.version.sdk`) & CPU ABI"
+      description: "Note whether the About screen spoofed a fake Android version!"
+      placeholder: "e.g., Android 11 Go (SDK 30), armeabi-v7a (32-bit userland)"
+    validations:
+      required: true
+
+  - type: input
+    id: power_and_usb
+    attributes:
+      label: "Power Brick Spec, USB Port / Cable Details & Wi-Fi Band"
+      description: "Voltage/Amps, barrel size or USB-C, whether USB-C-to-C worked or needed USB-A-to-C, and 2.4 GHz vs 5 GHz Wi-Fi support."
+      placeholder: "e.g., 5V 2A barrel jack + USB-C data port (needed USB-A-to-USB-C cable for ADB); 2.4 GHz WPA2 Wi-Fi"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: stack_used
+    attributes:
+      label: "Confirmed Working Software Stack"
+      options:
+        - label: "Tailscale (`Always-on VPN`) survives cold reboot"
+        - label: "WireGuard (`com.wireguard.android`) instead of Tailscale"
+        - label: "Fully Kiosk Browser (Free Tier) + Immich Kiosk WebView"
+        - label: "Native ImmichFrame Android App"
+        - label: "Persistent Wireless / Tailscale TCP ADB (`:5555`) survives reboot"
+
+  - type: textarea
+    id: divergences
+    attributes:
+      label: "Where Did Your Setup Diverge From the Guide?"
+      description: "How did you unlock ADB? Any extra OEM bloatware packages, rotation fixes (`user_rotation`), Wi-Fi quirks, or ambient LED/sensor behavior?"
+      placeholder: |
+        - Unlocked ADB by tapping Build Number 7x (PIN 0000)
+        - Needed `settings put system user_rotation 1` for landscape
+        - Disabled extra OEM package `com.example.updater`
+    validations:
+      required: true
+
+  - type: textarea
+    id: probe_output
+    attributes:
+      label: "Output of `./scripts/collect_frame_info.sh`"
+      description: "Paste the redacted hardware report block here (double-check no personal SSIDs, keys, or serials are included)."
+      render: text
+    validations:
+      required: false

@@ -1,0 +1,27 @@
+// Example Tailscale ACL policy snippet (HuJSON) for isolating remote photo frames.
+// Merge these tagOwners and grants/acls into your tailnet policy in the Tailscale Admin Console.
+{
+  "tagOwners": {
+    "tag:photo-frame":  ["autogroup:admin"],
+    "tag:kiosk-server": ["autogroup:admin"],
+  },
+
+  "acls": [
+    // 1. Remote photo frames can ONLY reach Immich Kiosk (:3000) and optional
+    //    shortlink redirector (:8080) — zero access to SSH, NAS, or Immich Admin (:2283).
+    {
+      "action": "accept",
+      "src":    ["tag:photo-frame"],
+      "dst":    ["tag:kiosk-server:3000,8080"],
+    },
+
+    // 2. Admins (or a tagged central management host) can reach TCP ADB (:5555)
+    //    on the frames for remote troubleshooting, URL updates, or screenshots.
+    //    Because Tailscale ACLs are stateful, frames CANNOT initiate connections back!
+    {
+      "action": "accept",
+      "src":    ["autogroup:admin"],
+      "dst":    ["tag:photo-frame:5555"],
+    },
+  ],
+}

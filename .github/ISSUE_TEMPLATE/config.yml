@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Immich Kiosk Documentation"
+    url: "https://docs.immichkiosk.app/"
+    about: "Official configuration and URL parameter docs for Immich Kiosk."
+  - name: "Tailscale ACL Tags Documentation"
+    url: "https://tailscale.com/kb/1068/acl-tags"
+    about: "How to tag remote devices and disable key expiry automatically."
